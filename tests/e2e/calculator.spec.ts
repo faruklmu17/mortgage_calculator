@@ -6,6 +6,7 @@ test('mortgage calculator page loads', async ({ page }) => {
   await expect(page).toHaveTitle(/Mortgage/i);
 });
 
+<<<<<<< HEAD
 test('calculates the monthly payment from the entered mortgage details', async ({ page }) => {
   await page.goto('/');
   await page.locator('#price').fill('500000');
@@ -40,3 +41,15 @@ test('calculates the principal payment when the interest rate is zero', async ({
   await expect(page.locator('#piAmount')).toHaveText('$1,111');
   await expect(page.locator('#paymentAmount')).toHaveText('$1,111');
 });
+=======
+test('about us footer link navigates to about page', async ({ page }) => {
+  await page.goto('/');
+
+  await page.getByRole('link', { name: 'About Us' }).click();
+
+  await expect(page).toHaveURL(/about\.html$/);
+  await expect(page).toHaveTitle(/About Us/i);
+  await expect(page.getByRole('heading', { name: /Clarity Over Complexity/i })).toBeVisible();
+  await expect(page.getByText('Faruk Hasan')).toBeVisible();
+});
+>>>>>>> main
